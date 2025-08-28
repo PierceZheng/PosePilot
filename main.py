@@ -1,8 +1,21 @@
 from fastapi import FastAPI, UploadFile, File
 import time
 import shutil
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI()
+
+origins = [
+    "http://localhost:5173",
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 def run_pose_estimation_model(image_path: str):
     print(f"Running pose estimation model on {image_path}")
