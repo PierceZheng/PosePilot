@@ -23,13 +23,9 @@ def run_pose_estimation_model(image_path: str):
     time.sleep(2)
 
     dummy_results = {
-        "nose": [100, 100],
-        "left_eye": [100, 100],
-        "right_eye": [100, 100],
-        "left_ear": [100, 100],
-        "right_ear": [100, 100],
-        "left_shoulder": [100, 100],
-        "right_shoulder": [100, 100],
+        "nose": [10, 10],
+        "left_eye": [25, 25],
+        "right_eye": [50, 50],
     }
 
     print("处理完成!")
@@ -48,3 +44,5 @@ async def create_upload_file(image: UploadFile):
 
     pose_results = run_pose_estimation_model(file_path)
     return {"filename": image.filename, "info": "File saved successfully", "pose_results": pose_results}
+
+# uvicorn main:app --reload
